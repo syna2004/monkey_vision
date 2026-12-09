@@ -1,6 +1,6 @@
-# YOLO Custom Object Detection Template
+# YOLO Monkey Detector
 
-Train an Ultralytics YOLO model on your own images. Folders are empty until you add data.
+Train an Ultralytics YOLO model on images from my neigborhood to identify monkeys. 
 
 ## Structure
 
@@ -21,7 +21,6 @@ yolo_project/
 
 ## Workflow
 
-1. **Set up**: `pip install -r requirements.txt`
 2. **Define classes**: edit `names` in `data.yaml`.
 3. **Collect images** and put them in `raw/images/`.
 4. **Label them** with a tool such as Label Studio, CVAT, Roboflow or labelImg. Export in **YOLO format**. Each image `cat1.jpg` needs `cat1.txt` in `raw/labels/`, one line per object:
@@ -35,8 +34,6 @@ yolo_project/
 
 ## Tips
 
-- Aim for at least 100-300 labeled images per class to start; more is better.
-- Include varied lighting, angles, backgrounds and object sizes.
 - Include some images with no objects (empty label file) to reduce false positives.
 - If training is slow or runs out of memory, lower `batch` or `imgsz` in `train.py`, or use a smaller model (`yolo11n.pt`).
 - Check `runs/detect/train/results.png` and the confusion matrix to see how training went.
