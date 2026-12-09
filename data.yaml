@@ -1,0 +1,12 @@
+# Dataset config for Ultralytics YOLO
+# 'path' is relative to where you run train.py (the project root)
+path: dataset
+train: images/train
+val: images/val
+test: images/test   # optional
+
+# Class names: ID -> name. Replace with your own classes.
+names:
+  0: class_one
+  1: class_two
+  2: class_three
