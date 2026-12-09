@@ -7,6 +7,6 @@ test: images/test   # optional
 
 # Class names: ID -> name. Replace with your own classes.
 names:
-  0: class_one
-  1: class_two
-  2: class_three
+  0: monkey
+  1: something
+  2: empty
