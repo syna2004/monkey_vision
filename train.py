@@ -10,12 +10,12 @@ def main():
     model = YOLO(MODEL)
     model.train(
         data=DATA,
-        epochs=100,
+        epochs=3,
         imgsz=640,
         batch=16,        # lower this if you run out of memory; -1 = auto
         patience=20,     # stop early if no improvement for 20 epochs
         workers=4,
-        device=None,     # None = auto (GPU if available); or 0, "cpu", "mps"
+        device="mps",     # None = auto (GPU if available); or 0, "cpu", "mps"
         project="runs/detect",
         name="train",
         # augmentation (defaults are fine to start with)

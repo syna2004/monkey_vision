@@ -18,11 +18,15 @@ def main():
     p.add_argument("--train", type=float, default=0.8)
     p.add_argument("--val", type=float, default=0.1)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--default-class", type=int, default=0,
+                   help="class id given to images with no label file, as one box covering "
+                        "the whole image (0 = monkey). Use -1 to treat them as background.")
     a = p.parse_args()
 
     raw_img = Path(a.raw) / "images"
     raw_lbl = Path(a.raw) / "labels"
-    images = sorted(f for f in raw_img.iterdir() if f.suffix.lower() in IMG_EXTS)
+    # search subfolders too (e.g. raw/images/n0, n1, ...)
+    images = sorted(f for f in raw_img.rglob("*") if f.suffix.lower() in IMG_EXTS)
     if not images:
         raise SystemExit(f"No images found in {raw_img}. Add images and labels first.")
 
@@ -43,17 +47,32 @@ def main():
         (Path(a.out) / "images" / split).mkdir(parents=True, exist_ok=True)
         (Path(a.out) / "labels" / split).mkdir(parents=True, exist_ok=True)
         for img in files:
-            shutil.copy2(img, Path(a.out) / "images" / split / img.name)
-            lbl = raw_lbl / f"{img.stem}.txt"
+            # flatten subfolders; prefix with the folder name so names never clash
+            rel = img.relative_to(raw_img)
+            name = "_".join(rel.parts)
+            stem = Path(name).stem
+            shutil.copy2(img, Path(a.out) / "images" / split / name)
+
+            out_lbl = Path(a.out) / "labels" / split / f"{stem}.txt"
+            lbl = raw_lbl / rel.with_suffix(".txt")
+            if not lbl.exists():
+                lbl = raw_lbl / f"{img.stem}.txt"
             if lbl.exists():
-                shutil.copy2(lbl, Path(a.out) / "labels" / split / lbl.name)
+                shutil.copy2(lbl, out_lbl)
             else:
                 missing += 1
-                print(f"Warning: no label for {img.name}")
+                if a.default_class >= 0:
+                    # no label file: one box covering the whole image
+                    out_lbl.write_text(f"{a.default_class} 0.5 0.5 1.0 1.0\n")
+                else:
+                    out_lbl.write_text("")  # background image
         print(f"{split}: {len(files)} images")
 
     if missing:
-        print(f"{missing} images had no label file (treated as background).")
+        if a.default_class >= 0:
+            print(f"{missing} images had no label file -> labeled as class {a.default_class} (whole image).")
+        else:
+            print(f"{missing} images had no label file (treated as background).")
 
 
 if __name__ == "__main__":
