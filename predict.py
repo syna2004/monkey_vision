@@ -5,7 +5,7 @@ from ultralytics import YOLO
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--weights", default="runs/detect/runs/detect/train-10/weights/best.pt")
+    p.add_argument("--weights", default="runs/detect/runs/detect/train-11/weights/best.pt")
     p.add_argument("--source", required=True, help="image, folder, video, or 0 for webcam")
     p.add_argument("--conf", type=float, default=0.25, help="confidence threshold")
     args = p.parse_args()
