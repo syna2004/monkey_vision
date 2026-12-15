@@ -1,6 +1,6 @@
 # Dataset config for Ultralytics YOLO
 # 'path' is relative to where you run train.py (the project root)
-path: dataset
+path: data
 train: images/train
 val: images/val
 test: images/test   # optional
