@@ -23,5 +23,5 @@ while True:
 
     if streak >= CONSEC and time.time() - last_alert > COOLDOWN:
         cv2.imwrite("alert.jpg", results.plot())
-        send_alert("alert.jpg")             # TODO -- need to configure some type of alert, preferably the hooter
+        send_alert("alert.jpg")             # TODO -- need to configure some type of alert, preferably the same hooter
         last_alert = time.time()
