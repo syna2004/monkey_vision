@@ -10,7 +10,7 @@ def main():
     model = YOLO(MODEL)
     model.train(
         data=DATA,
-        epochs=3,
+        epochs=5,
         imgsz=640,
         batch=16,        # lower this if you run out of memory; -1 = auto
         patience=20,     # stop early if no improvement for 20 epochs
